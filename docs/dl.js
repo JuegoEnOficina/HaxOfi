@@ -7,9 +7,10 @@
     'base': ['AppHaxOfi-' + V + '-win\\.zip'],
     'base-linux': ['HaxOfi-' + V + '-x86_64\\.AppImage'],
     'base-android': ['HaxOfi-' + V + '-android\\.apk'],
-    'base-mac-intel': ['HaxOfi-' + V + '-mac-x64\\.dmg'],
-    // Apple Silicon also runs the Intel build (Rosetta 2), so a newer Intel-only release beats an older native one.
-    'base-mac-apple': ['HaxOfi-' + V + '-mac-arm64\\.dmg', 'HaxOfi-' + V + '-mac-x64\\.dmg'],
+    // One universal app since 2.0.0; releases up to 1.5.0 carry a dmg per processor. Apple Silicon also runs the Intel
+    // build (Rosetta 2), so a newer Intel-only release beats an older native one.
+    'base-mac-intel': ['HaxOfi-' + V + '-mac\\.zip', 'HaxOfi-' + V + '-mac-x64\\.dmg'],
+    'base-mac-apple': ['HaxOfi-' + V + '-mac\\.zip', 'HaxOfi-' + V + '-mac-arm64\\.dmg', 'HaxOfi-' + V + '-mac-x64\\.dmg'],
     'nt': ['AppNT-' + V + '-win\\.zip'],
     'nt-linux': ['AppNT-' + V + '-x86_64\\.AppImage'],
     'czapp': ['AppCZAPP-' + V + '-win\\.zip'],
@@ -19,7 +20,7 @@
   var FALLBACK = 'https://github.com/JuegoEnOficina/HaxOfi/releases/latest';
 
   // Newest stable release that carries a build for the slug, as { url, tag }, or null. Prereleases are skipped
-  // like /releases/latest does, and releases without the build are walked past: Mac builds stopped after 1.5.0.
+  // like /releases/latest does, and releases without the build are walked past: there is no Mac build from 1.5.1 to 1.13.1.
   function findDownload(releases, slug) {
     var names = ASSETS[slug].map(function (pattern) { return new RegExp('^' + pattern + '$', 'i'); });
     for (var r = 0; r < releases.length; r++) {
