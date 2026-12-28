@@ -15,7 +15,10 @@
     'nt-linux': ['AppNT-' + V + '-x86_64\\.AppImage'],
     'czapp': ['AppCZAPP-' + V + '-win\\.zip'],
     'czapp-linux': ['AppCZAPP-' + V + '-x86_64\\.AppImage'],
-    'czapp-android': ['AppCZAPP-' + V + '-android\\.apk']
+    'czapp-android': ['AppCZAPP-' + V + '-android\\.apk'],
+    'haxarg': ['AppHAXARG-' + V + '-win\\.zip'],
+    'haxarg-linux': ['AppHAXARG-' + V + '-x86_64\\.AppImage'],
+    'haxarg-android': ['AppHAXARG-' + V + '-android\\.apk']
   };
   var FALLBACK = 'https://github.com/JuegoEnOficina/HaxOfi/releases/latest';
 
